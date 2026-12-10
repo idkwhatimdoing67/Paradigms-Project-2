@@ -38,3 +38,16 @@ I've now written up the sort of "main" driver of the code.  The goal being to ke
 I misspell skeleton apparently
 
 Also I've finished up the first two chunks but going to test I have an "illegal start of term" error. 
+
+7:00PM
+Looks like it was an extra comma in Chunk2, I ran a small test to check if the lists were properly made with this check.
+
+Input:
+12 ?- init_shift(morning, M), init_shift(evening, E), init_shift(night, N).
+
+Output:
+M = [workstation(register, []), workstation(kitchen, [])],
+E = [workstation(kitchen, [])],
+N = [workstation(register, [])].
+
+With this it looks like Chunk1/2 are properly written and I'm going to start moving to Chunk 3.

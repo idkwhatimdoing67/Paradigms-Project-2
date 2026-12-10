@@ -30,6 +30,6 @@ get_employees(Employees) :-
 init_shift(Shift, ShiftSkeleton) :-
     findall(
         workstation(W, []),
-        (workstation(W, _, _,), \+ workstation_idle(W, Shift)),
+        (workstation(W, _, _), \+ workstation_idle(W, Shift)),
         ShiftSkeleton
     ).
