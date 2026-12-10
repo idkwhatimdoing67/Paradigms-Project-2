@@ -92,3 +92,17 @@ Moving to Chunk 4
 7:43 PM
 I've now written the verification section which is chunk 4.  Will now begin testing.
 
+
+7:45 PM
+Testing looks good.
+
+26 ?- plan(P).
+P = plan([workstation(register, [alice]), workstation(kitchen, [bob])], [workstation(kitchen, [charlie])], [workstation(register, [diana])]) .
+
+27 ?- plan(P), no_work(P, Person).
+false.
+
+28 ?- plan(P), double_work(P, Person).
+false.
+
+
