@@ -14,3 +14,20 @@ Right now I'm going to just get the facts setup before diving into the core prog
 
 6:30
 Wrote in the facts for facts.pl we now have the setup there plus a test to ensure it compiled.
+
+Now that this is written in I'm planning to follow a chunk setup for plan.pl to ideally get a clean write in
+
+Chunk1:
+We get employees gathered along with active stations for the shift
+
+Chunk2:
+Build empty shift lists so we know to exclude them
+
+Chunk3:
+Recurse thru employee list, the idea is to place each into a valid shift and workstation while enforcing the shift avoidance and workstation avoidance.
+
+Chunk4:
+We check to ensure all the rules are valid.
+
+So one more time conceptually its just gather, identify where not to place, place into valid shifts/stations avoid bad ones, check to make sure we follow our own rules.
+
