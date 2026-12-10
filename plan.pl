@@ -75,3 +75,13 @@ add_to_station(Emp, [workstation(W, Workers)|Rest], [workstation(W, [Emp|Workers
 % If end of station list reached then fail and the employee has to go to a new shift
 add_to_station(Emp, [H|T], [H|NewT]) :-
     add_to_station(Emp, T, NewT). % Recurse to remaining stations
+
+
+% Chunk 4
+% Runs verification for conditions
+validate_shift([]).
+validate_shift([workstation(W, Workers)|Rest]) :-
+    workstation(W, Min, _), % Lookup min capacity of workstations
+    length(Workers, Count), % Count total workers assigned to a station
+    Count >= Min, % If understaffed, fail and backtrack to worker assignment in chunk 3
+    validate_shift(Rest). % Recurse on remaining work stations.

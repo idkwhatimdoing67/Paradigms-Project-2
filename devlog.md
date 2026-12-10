@@ -89,4 +89,6 @@ NewM = [workstation(register, [alice]), workstation(kitchen, [])]
 
 Moving to Chunk 4
 
+7:43 PM
+I've now written the verification section which is chunk 4.  Will now begin testing.
 
