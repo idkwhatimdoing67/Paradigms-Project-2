@@ -67,3 +67,26 @@ The shift blocks should be ready, I worked on the morning assignment and pasted 
 
 With the shift times settled, just need logic for the station.
 
+I'm thinking the logic will follow the idea of the shift times where we just try to place the people at the first available station and then check for compliance/move them if they can't.
+
+
+7:31
+Added that and then one more piece to recurse through the station list if the first placement fails.  The idea is that if they go through the list without a station then they fail the shift and need to be assigned a new one from the earlier logic.
+
+Currently testing and ran into some bugs. Current test for chunk 3:
+19 ?- add_to_station(alice, [workstation(register, []), workstation(kitchen, [])], NewM).
+ERROR: Unknown procedure: add_to_station/3 (DWIM could not correct goal)
+
+7:36 PM
+Had to go throw some periods in and remember to reload my files in the terminal before trying out my test run.
+Chunk 3 had a successful test
+
+Input:
+add_to_station(alice, [workstation(register, []), workstation(kitchen, [])], NewM).
+
+Output
+NewM = [workstation(register, [alice]), workstation(kitchen, [])] 
+
+Moving to Chunk 4
+
+
