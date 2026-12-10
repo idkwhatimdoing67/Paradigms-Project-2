@@ -61,3 +61,9 @@ Base: All employees assigned.
 Recursion: Start at top of list of employees, we assign them to CurrentPlan which then produces nextplan, call itself with rest and nextplan to continue loop.  All breaks when no employees left to be assigned.
 
 Now that this is done (fingers crossed) I need to elaborate where the assigned employees go.
+
+7:20 PM
+The shift blocks should be ready, I worked on the morning assignment and pasted with some adjustments that code over to evening and night.
+
+With the shift times settled, just need logic for the station.
+

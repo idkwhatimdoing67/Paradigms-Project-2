@@ -45,3 +45,21 @@ assign_employees([], Plan, Plan).
 assign_employees([Emp|Rest], CurrentPlan, FinalPlan):-
     assign_one(Emp, CurrentPlan, NextPlan), %Places Emp into current plan which then produces next plan
     assign_employees(Rest, NextPlan, FinalPlan) % Recurse on rest to loop through using next plan until empty list
+
+% Morning Shift
+% First try putting Emp in morning
+assign_one(Emp, plan(M, E, N), plan(NewM, E, N)) :-
+    \+ avoid_shift(Emp, morning), %Fail if Emp can't work morning
+    add_to_station(Emp, M, NewM)  %Insert Emp into valid station in M which produces new M
+
+% Evening Shift
+% If morning fails, try evening
+assign_one(Emp, plan(M, E, N), plan(M, NewE, N)) :-
+    \+ avoid_shift(Emp, evening), %Fail if Emp can't work evening
+    add_to_station(Emp, E, NewE)
+
+% Night shift
+% If evening fails, try night
+assign_one(Emp, plan(M, E, N), plan(M, E, NewN)) :-
+    \+ avoid_shift(Emp, night), %Fail if Emp can't work night
+    add_to_station(Emp, N, NewN)
