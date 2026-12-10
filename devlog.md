@@ -31,3 +31,5 @@ We check to ensure all the rules are valid.
 
 So one more time conceptually its just gather, identify where not to place, place into valid shifts/stations avoid bad ones, check to make sure we follow our own rules.
 
+6:45PM
+I've now written up the sort of "main" driver of the code.  The goal being to keep this as familiar/OOP as possible (sort of) where I wrote up the chunk where the code will move through these defined chunks and now I just need to writeup the logic for each specific chunk after I solidify the skelaton.

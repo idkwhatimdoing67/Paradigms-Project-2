@@ -1,0 +1,25 @@
+
+% Initialize plan
+% Acts as "main" driver
+plan(plan(Morning, Evening, Night)):-
+    %Chunk1, Gather Employees
+    get_employees(Employees),
+
+    %Chunk2 Build empty shift list
+    init_shift(morning, EmptyMorning),
+    init_shift(evening, EmptyEvening),
+    init_shift(night, EmptyNight),
+
+    %Chunk3 Assign employees to valid shifts/workstations
+    assign_employees(
+        Employees,
+        plan(EmptyMorning, EmptyEvening, EmptyNight),
+        plan(Morning, Evening, Night)
+    ),
+
+    %Chunk4 Verify all stations meet minimums
+    validate_shift(Morning),
+    validate_shift(Evening),
+    validate_shift(Night).
+
+% Chunk 1
