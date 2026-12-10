@@ -23,3 +23,13 @@ plan(plan(Morning, Evening, Night)):-
     validate_shift(Night).
 
 % Chunk 1
+get_employees(Employees) :-
+    findall(E, employee(E), Employees).
+
+% Chunk 2
+init_shift(Shift, ShiftSkeleton) :-
+    findall(
+        workstation(W, []),
+        (workstation(W, _, _,), \+ workstation_idle(W, Shift)),
+        ShiftSkeleton
+    ).

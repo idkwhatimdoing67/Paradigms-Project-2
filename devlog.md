@@ -33,3 +33,8 @@ So one more time conceptually its just gather, identify where not to place, plac
 
 6:45PM
 I've now written up the sort of "main" driver of the code.  The goal being to keep this as familiar/OOP as possible (sort of) where I wrote up the chunk where the code will move through these defined chunks and now I just need to writeup the logic for each specific chunk after I solidify the skelaton.
+
+6:53PM
+I misspell skeleton apparently
+
+Also I've finished up the first two chunks but going to test I have an "illegal start of term" error. 
