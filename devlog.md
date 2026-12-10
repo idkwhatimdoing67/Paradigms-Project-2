@@ -106,3 +106,15 @@ false.
 false.
 
 
+8:00 PM
+Additional Testing successful
+
+33 ?- once(plan(P)), works_at(P, _, Emp, Station), avoid_workstation(Emp, Station).
+false.
+
+34 ?- once(plan(P)), works_at(P, Shift, Emp, _), avoid_shift(Emp, Shift).
+false.
+
+35 ?- once(plan(P)), works_at(P, Shift, _, Station), workstation_idle(Station, Shift).
+false.
+
