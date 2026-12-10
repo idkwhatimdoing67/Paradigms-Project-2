@@ -51,3 +51,13 @@ E = [workstation(kitchen, [])],
 N = [workstation(register, [])].
 
 With this it looks like Chunk1/2 are properly written and I'm going to start moving to Chunk 3.
+
+Chunk 3:
+I imagine will be the most complicated logic.  This is recursively assigning employees to shifts.
+
+7:10PM
+Employee assignment recursion
+Base: All employees assigned.
+Recursion: Start at top of list of employees, we assign them to CurrentPlan which then produces nextplan, call itself with rest and nextplan to continue loop.  All breaks when no employees left to be assigned.
+
+Now that this is done (fingers crossed) I need to elaborate where the assigned employees go.

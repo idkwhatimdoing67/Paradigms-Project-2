@@ -33,3 +33,15 @@ init_shift(Shift, ShiftSkeleton) :-
         (workstation(W, _, _), \+ workstation_idle(W, Shift)),
         ShiftSkeleton
     ).
+
+% Chunk 3
+% Recursive employee assignment
+
+% Employees all assigned
+assign_employees([], Plan, Plan).
+
+% Recursive Case
+% Split list into first employee and define all else as resting
+assign_employees([Emp|Rest], CurrentPlan, FinalPlan):-
+    assign_one(Emp, CurrentPlan, NextPlan), %Places Emp into current plan which then produces next plan
+    assign_employees(Rest, NextPlan, FinalPlan) % Recurse on rest to loop through using next plan until empty list
